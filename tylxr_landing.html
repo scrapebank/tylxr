@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tylxr.e — TheTruestBlver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700&family=Rajdhani:wght@300;400;600;700&family=Oswald:wght@200;300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --gold-border: rgba(201,168,76,0.25);
+    --black: #000000;
+    --dark: #080600;
+    --card: rgba(12,10,4,0.95);
+    --text: #ffffff;
+    --muted: rgba(255,255,255,0.45);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── BACKGROUND ── */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bg-grain {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  .bg-radial {
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 65%);
+  }
+  .bg-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.02) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), #fff, var(--gold), transparent);
+    z-index: 100;
+  }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    position: relative;
+    z-index: 10;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 80px 24px 60px;
+  }
+
+  /* ── PROFILE HEADER ── */
+  .profile {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .avatar-ring {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 0 40px rgba(201,168,76,0.2);
+  }
+  .avatar-ring::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+  .avatar-cross {
+    font-family: 'Cinzel', serif;
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .handle {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--gold);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .name-display {
+    font-family: 'Cinzel Decorative', serif;
+    font-weight: 700;
+    font-size: clamp(28px, 8vw, 38px);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .name-display span { color: var(--gold); }
+
+  .title-line {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .divider-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .div-line {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+  .div-line.r { background: linear-gradient(90deg, var(--gold), transparent); }
+  .div-cross {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--gold);
+  }
+
+  .bio-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+  }
+  .bio-text strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 200;
+    font-size: 11px;
+    color: rgba(201,168,76,0.5);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-left: 4px;
+  }
+
+  /* ── LINK CARDS ── */
+  .links-group {
+    margin-bottom: 36px;
+  }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--gold-border);
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border-radius: 2px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .link-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+    transform-origin: bottom;
+  }
+  .link-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(201,168,76,0.05) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .link-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    transform: translateX(4px);
+  }
+  .link-card:hover::before { transform: scaleY(1); }
+  .link-card:hover::after { opacity: 1; }
+
+  .link-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    background: rgba(201,168,76,0.05);
+    transition: all 0.3s ease;
+  }
+  .link-card:hover .link-icon {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.12);
+  }
+
+  .link-content { flex: 1; }
+  .link-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .link-sub {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .link-arrow {
+    font-size: 18px;
+    color: var(--gold);
+    opacity: 0.6;
+    transition: all 0.3s ease;
+  }
+  .link-card:hover .link-arrow {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+
+  /* Featured card */
+  .link-card.featured {
+    border-color: rgba(201,168,76,0.45);
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(12,10,4,0.98) 60%);
+  }
+  .link-card.featured .link-title { color: var(--gold); }
+
+  /* ── SERIES CARD ── */
+  .series-card {
+    border: 1px solid var(--gold-border);
+    background: var(--card);
+    padding: 22px;
+    margin-bottom: 10px;
+    border-radius: 2px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .series-ep {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .series-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .series-desc {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    line-height: 1.5;
+  }
+  .series-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 4px 12px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .dot-live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00e676;
+    animation: pulse 1.5s infinite;
+  }
+
+  /* ── COMPANY CARD ── */
+  .company-card {
+    border: 1px solid var(--gold-border);
+    background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, var(--card) 50%);
+    padding: 26px 22px;
+    border-radius: 2px;
+    text-align: center;
+    margin-bottom: 10px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .company-cross {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .company-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: #fff;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .company-name span { color: var(--gold); }
+  .company-tag {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 200;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .company-desc {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .company-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .service-pill {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 5px 12px;
+  }
+  .company-cta {
+    display: block;
+    background: var(--gold);
+    color: #000;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .company-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  /* ── FAITH STRIP ── */
+  .faith-strip {
+    text-align: center;
+    padding: 30px 20px;
+    border: 1px solid rgba(201,168,76,0.1);
+    margin-bottom: 36px;
+    background: rgba(201,168,76,0.02);
+    animation: fadeUp 0.9s ease both;
+  }
+  .faith-cross {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    color: rgba(201,168,76,0.4);
+    margin-bottom: 10px;
+  }
+  .faith-quote {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(16px, 4vw, 20px);
+    color: rgba(255,255,255,0.7);
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .faith-ref {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 200;
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  /* ── STATS ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .stat-box {
+    border: 1px solid var(--gold-border);
+    padding: 16px 10px;
+    text-align: center;
+    background: var(--card);
+  }
+  .stat-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-key {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    animation: fadeUp 1s ease both;
+  }
+  .footer-cross {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: rgba(201,168,76,0.35);
+    margin-bottom: 10px;
+  }
+  .footer-text {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 200;
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+  }
+  .footer-brand {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    color: rgba(201,168,76,0.35);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .link-card:nth-child(1) { animation-delay: 0.1s; }
+  .link-card:nth-child(2) { animation-delay: 0.2s; }
+  .link-card:nth-child(3) { animation-delay: 0.3s; }
+  .link-card:nth-child(4) { animation-delay: 0.4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 480px) {
+    .wrapper { padding: 70px 16px 50px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer">
+  <div class="bg-grain"></div>
+  <div class="bg-radial"></div>
+  <div class="bg-lines"></div>
+</div>
+
+<div class="top-bar"></div>
+
+<div class="wrapper">
+
+  <!-- ── PROFILE ── -->
+  <div class="profile">
+    <div class="avatar-ring">
+      <div class="avatar-cross">✝</div>
+    </div>
+    <div class="handle">@tylxr.e</div>
+    <div class="name-display"><span>T</span>he Truest<br>Blver</div>
+    <div class="title-line">Faith · Finance · Freedom</div>
+    <div class="divider-row">
+      <div class="div-line"></div>
+      <div class="div-cross">✝</div>
+      <div class="div-line r"></div>
+    </div>
+    <p class="bio-text">
+      Trader. Builder. Believer.<br>
+      <strong>God hates poverty</strong> — so I do something about it.<br>
+      Funded trader · Founder of <strong>Richoffwar.inc</strong><br>
+      Running the <strong>Financial Exodus</strong> movement.
+    </p>
+  </div>
+
+  <!-- ── PROOF STATS ── -->
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-val">11.8%</div>
+      <div class="stat-key">Funded Return</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">2×</div>
+      <div class="stat-key">Target Hit</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val">XAU</div>
+      <div class="stat-key">Gold Trader</div>
+    </div>
+  </div>
+
+  <!-- ── THE SERIES ── -->
+  <div class="links-group">
+    <div class="section-label">✝ &nbsp; Live Series</div>
+
+    <div class="series-card">
+      <div class="series-ep">Episode 01 — Now Live</div>
+      <div class="series-title">"We Don't Believe In Your Demo Account"</div>
+      <div class="series-desc">A funded challenge. Live. Public. Verified. Every trade, every loss, every win — posted in real time.</div>
+      <div class="series-tag"><div class="dot-live"></div> Watch The Journey</div>
+    </div>
+  </div>
+
+  <!-- ── MAIN LINKS ── -->
+  <div class="links-group">
+    <div class="section-label">✝ &nbsp; Follow The Journey</div>
+
+    <a href="https://instagram.com/tylxr.e" class="link-card featured" target="_blank">
+      <div class="link-icon">📸</div>
+      <div class="link-content">
+        <div class="link-title">Instagram</div>
+        <div class="link-sub">@tylxr.e — Daily Content</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+
+    <a href="#" class="link-card" target="_blank">
+      <div class="link-icon">🎵</div>
+      <div class="link-content">
+        <div class="link-title">TikTok</div>
+        <div class="link-sub">Episode Series · @tylxr.e</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+
+    <a href="#" class="link-card" target="_blank">
+      <div class="link-icon">📊</div>
+      <div class="link-content">
+        <div class="link-title">Verified Results</div>
+        <div class="link-sub">Myfxbook · Live Track Record</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+
+    <a href="#" class="link-card" target="_blank">
+      <div class="link-icon">💬</div>
+      <div class="link-content">
+        <div class="link-title">Community</div>
+        <div class="link-sub">Financial Exodus · Join Free</div>
+      </div>
+      <div class="link-arrow">›</div>
+    </a>
+  </div>
+
+  <!-- ── RICHOFFWAR INC ── -->
+  <div class="links-group">
+    <div class="section-label">✝ &nbsp; Business</div>
+
+    <div class="company-card">
+      <div class="company-cross">✝</div>
+      <div class="company-name"><span>R</span>ICHOFFWAR</div>
+      <div class="company-tag">Incorporated · Business Solutions</div>
+      <p class="company-desc">
+        We build systems, strategies and solutions for those ready to leave poverty behind for good.
+      </p>
+      <div class="company-services">
+        <div class="service-pill">Trading</div>
+        <div class="service-pill">Consulting</div>
+        <div class="service-pill">Brand Strategy</div>
+        <div class="service-pill">Education</div>
+      </div>
+      <a href="#" class="company-cta" target="_blank">Work With Us →</a>
+    </div>
+  </div>
+
+  <!-- ── FAITH ── -->
+  <div class="faith-strip">
+    <div class="faith-cross">✝</div>
+    <div class="faith-quote">"God hates poverty.<br>Do something about it."</div>
+    <div class="faith-ref">Do You Believe In God? 🫵</div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <div class="footer">
+    <div class="footer-cross">✝</div>
+    <div class="footer-text">TheTruestBlver · Financial Exodus</div>
+    <div class="footer-brand">© Richoffwar.inc — All Rights Reserved</div>
+  </div>
+
+</div>
+</body>
+</html>
